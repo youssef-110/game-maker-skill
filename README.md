@@ -51,7 +51,7 @@ python tools/make.py model lamp.png lamp.glb
 python tools/make.py music "slow sad piano, soft strings" theme.flac --seconds 60
 ```
 
-Nothing is downloaded by the installation. The makers need about 35 GB (ComfyUI, FLUX.2 klein 4B, TRELLIS.2, ACE-Step 1.5) and Windows as written; the small tools need about 1.5 GB.
+Nothing is downloaded by the installation. The makers need about 31 GB (ComfyUI, FLUX.2 klein 4B, TRELLIS.2, ACE-Step 1.5) and an NVIDIA card. `toolbox.py` brings the Windows package of ComfyUI; on Linux clone ComfyUI v0.50.0 to `~/game-tools/apps/comfyui/ComfyUI` and install its requirements. The small tools need about 1 GB.
 
 ## Use the scripts without Claude
 
@@ -78,7 +78,7 @@ godot --headless --path . -s res://addons/game_maker/look/look_test.gd
 - The checker uses one box per bone. It does not measure cloth, hair, fingers or faces.
 - Handshakes, hugs and voice playback in cutscenes are described but not covered by the tests.
 - Most add-ons in `references/repos.md` were compared by reading; the ones that were run are marked.
-- `make.py picture` was run on an RTX 4060 laptop (82 seconds with starting up). `model` and `music` are written after the official ComfyUI workflows but were **not yet run to the end**.
+- `make.py picture` was run on an RTX 4060 laptop (82 seconds with starting up). `model` and `music` were run to the end on an NVIDIA GB10 with Linux: about a minute for a dog with 160,000 faces that is right from all sides, and 40 seconds of piano and strings. On an 8 GB card with Windows these two were only checked up to the start.
 - Material Maker's command line crashed on Windows, and Blockbench and the live link to Blender were not tried.
 - A clean check means nobody goes through anything. It does not mean the scene is good.
 

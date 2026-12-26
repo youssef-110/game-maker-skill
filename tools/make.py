@@ -81,17 +81,22 @@ def wait_for_room(gb, minutes):
         print('waiting:', why, flush=True); time.sleep(min(20, max(1, end - time.time())))
 
 
+def comfy():
+    """The Windows package, or on Linux a plain clone in ~/game-tools/apps/comfyui/ComfyUI run by this Python."""
+    return next((p for p in (toolbox.place('comfyui') / q / 'ComfyUI' for q in ('ComfyUI_windows_portable', '')) if (p / 'main.py').is_file()), None)
+
+
 def start(folder):
-    app = toolbox.place('comfyui') / 'ComfyUI_windows_portable'; paths = folder / 'paths.yaml'; models = toolbox.HOME / 'models'
+    app = comfy(); own = app.parent / 'python_embeded' / 'python.exe'; paths = folder / 'paths.yaml'; models = toolbox.HOME / 'models'
     paths.write_text('mine:\n  base_path: ' + models.as_posix() + '\n' + ''.join(f'  {k}: {k}\n' for k in ('checkpoints', 'clip_vision', 'diffusion_models', 'text_encoders', 'vae', 'background_removal')), encoding='utf8')
     (folder / 'user').mkdir(); log = open(folder / 'log.txt', 'w', encoding='utf8')
-    return subprocess.Popen([str(app / 'python_embeded' / 'python.exe'), '-s', 'main.py', '--listen', '127.0.0.1', '--port', str(PORT), '--disable-auto-launch', '--disable-all-custom-nodes', '--disable-partner-nodes', '--offline', '--cache-none',
+    return subprocess.Popen([str(own if own.is_file() else sys.executable), '-s', 'main.py', '--listen', '127.0.0.1', '--port', str(PORT), '--disable-auto-launch', '--disable-all-custom-nodes', '--disable-partner-nodes', '--offline', '--cache-none',
                              '--extra-model-paths-config', str(paths), '--input-directory', str(folder), '--output-directory', str(folder), '--temp-directory', str(folder), '--user-directory', str(folder / 'user'), '--database-url', 'sqlite:///:memory:'],
-                            cwd=app / 'ComfyUI', stdout=log, stderr=log, creationflags=getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0) | getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                            cwd=app, stdout=log, stderr=log, creationflags=getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0) | getattr(subprocess, 'CREATE_NO_WINDOW', 0))
 
 
 def ask(path, body=None):
-    with urllib.request.urlopen(urllib.request.Request(URL + path, None if body is None else json.dumps(body).encode(), {'Content-Type': 'application/json'}), timeout=60) as r: return json.load(r)
+    with urllib.request.urlopen(urllib.request.Request(URL + '/api' + path, None if body is None else json.dumps(body).encode(), {'Content-Type': 'application/json'}), timeout=60) as r: return json.load(r)
 
 
 def run(graph, ends):
@@ -128,7 +133,7 @@ if __name__ == '__main__':
         if name == 'model': q.add_argument('--faces', type=int, default=30000); q.add_argument('--tex', type=int, default=1024)
         if name == 'music': q.add_argument('--seconds', type=int, default=60); q.add_argument('--words'); q.add_argument('--bpm', type=int, default=90); q.add_argument('--key', default='A minor')
     a = p.parse_args(); part = {'picture': 'pictures', 'model': 'models3d', 'music': 'music'}[a.job]
-    if not (toolbox.here('comfyui') and toolbox.here(part)): sys.exit(f'first: python toolbox.py get {part}')
+    if not (comfy() and toolbox.here(part)): sys.exit(f'first: python toolbox.py get {part}')
     ends = {'picture': ('.png',), 'model': ('.glb',), 'music': ('.flac',)}[a.job]
     if a.out.suffix.lower() != ends[0]: sys.exit(f'the result is a {ends[0]} file')
     if a.job == 'model' and not Path(a.what).is_file(): sys.exit(f'no such picture: {a.what}')
