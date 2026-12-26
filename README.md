@@ -6,6 +6,10 @@ A skill for **Claude Code** that helps it make better video games in **Godot**: 
 
 *Top: the usual way, characters slid along a line. Bottom: the same meeting made with `cutscene.gd`.*
 
+![The demo street: flat boxes, real materials, glow, and the finished picture](docs/look.jpg)
+
+*Same street, same drive: before, step 2, step 4 and step 6 of `godot/look`. Runs live, 7.8 ms per picture at 1080p on an RTX 4060 laptop.*
+
 ## Install
 
 ```bash
@@ -31,7 +35,23 @@ Start a new Claude Code session. It loads by itself when you work on a game, or 
 | `godot/foot_plant.gd` | Feet stay where they stand, also on slopes |
 | `godot/mover.gd` | Player movement: quick start and stop, late and early jumps, stairs, pushing crates |
 | `godot/film.gd` | One sheet of pictures of a scene, so Claude can look at its own work |
+| `godot/look/` | Realistic graphics in six steps you can switch: thousands of copies, real materials, mirror in a wet road, glow, light in fog, colour and lens. Open `street.tscn` and press 0-6 |
+| `references/crew.md` | The crew: which tool does which job (picture, 3D, music, world, effects, sprites, browser game), when helpers pay off, and how to brief them. Claude picks by itself |
+| `tools/toolbox.py` | Fetches the tools a job needs into `~/game-tools`: fixed versions, checked by checksum, never twice |
+| `tools/make.py` | Pictures, picture to 3D model, and music on your own NVIDIA card (8 GB), free and without an account |
 | `library/` | Guides from two other open-source skills, see Credits |
+
+## The toolbox
+
+```bash
+python tools/toolbox.py                    # what is here, how big
+python tools/toolbox.py get terrain3d      # fetch one
+python tools/make.py picture "old rusty street lamp, plain light grey background" lamp.png
+python tools/make.py model lamp.png lamp.glb
+python tools/make.py music "slow sad piano, soft strings" theme.flac --seconds 60
+```
+
+Nothing is downloaded by the installation. The makers need about 35 GB (ComfyUI, FLUX.2 klein 4B, TRELLIS.2, ACE-Step 1.5) and Windows as written; the small tools need about 1.5 GB.
 
 ## Use the scripts without Claude
 
@@ -48,20 +68,27 @@ Self-tests:
 ```bash
 godot --headless --path . --fixed-fps 60 -s res://addons/game_maker/test/run_tests.gd
 godot --headless --path . --fixed-fps 60 -s res://addons/game_maker/test/mover_test.gd
+godot --headless --path . -s res://addons/game_maker/look/look_test.gd
 ```
 
 ## Honest limits
 
 - Tested on Godot 4.8 on Windows, in small test scenes with two characters. Written for 4.6 and newer, not tried on older versions.
+- `look/` needs the Forward+ renderer. It is one street at night in the rain; a free camera or a sunny day needs more models and other light.
 - The checker uses one box per bone. It does not measure cloth, hair, fingers or faces.
 - Handshakes, hugs and voice playback in cutscenes are described but not covered by the tests.
-- The add-ons in `references/repos.md` were compared by reading, not by running them.
+- Most add-ons in `references/repos.md` were compared by reading; the ones that were run are marked.
+- `make.py picture` was run on an RTX 4060 laptop (82 seconds with starting up). `model` and `music` are written after the official ComfyUI workflows but were **not yet run to the end**.
+- Material Maker's command line crashed on Windows, and Blockbench and the live link to Blender were not tried.
 - A clean check means nobody goes through anything. It does not mean the scene is good.
 
 ## Credits
 
+- `tools/` only downloads other projects from their own pages, it does not contain them. Each keeps its licence, named in `tools/toolbox.json`; Blockbench, ComfyUI and mcp-for-blender are GPL-3.0.
+- The crew's checklists come from [Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) and [godogen](https://github.com/htdt/godogen), both MIT.
 - `library/godot/`: [EL4CTEO/godot-skills](https://github.com/EL4CTEO/godot-skills), MIT. Text only, `SKILL.md` files renamed to `GUIDE.md`.
 - `library/look/`: [Serion89/gamedev](https://github.com/Serion89/gamedev), MIT. Text only.
+- Textures in `godot/look/tex`: [Poly Haven](https://polyhaven.com), CC0. Lettering on the signs: Dela Gothic One (OFL).
 - Test characters: [Quaternius](https://quaternius.com), CC0.
 
 Not connected to the GameMaker engine or to the Godot Foundation.

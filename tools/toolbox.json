@@ -1,0 +1,179 @@
+{
+ "studio": {
+  "for": "49 role sheets and 75 work recipes of a game studio, to read (MIT)",
+  "gb": 0.01,
+  "at": "src/Claude-Code-Game-Studios",
+  "repo": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+  "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+  "proof": ".claude/agents"
+ },
+ "godogen": {
+  "for": "engine guides (Godot, three.js, Babylon.js) and asset recipes (MIT)",
+  "gb": 0.01,
+  "at": "src/godogen",
+  "repo": "https://github.com/htdt/godogen",
+  "commit": "07eaa1d11e82dc15bfdee1fcda994ec09cb6d965",
+  "proof": "skills"
+ },
+ "blender-mcp": {
+  "for": "work live in an open Blender window (GPL-3.0)",
+  "gb": 0.01,
+  "at": "src/mcp-for-blender",
+  "repo": "https://github.com/ahujasid/mcp-for-blender",
+  "commit": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6",
+  "proof": "addon.py"
+ },
+ "terrain3d": {
+  "for": "Godot add-on: big landscapes (MIT)",
+  "gb": 0.2,
+  "at": "addons/terrain3d",
+  "proof": "addons/terrain_3d/plugin.cfg",
+  "url": "https://github.com/TokisanGames/Terrain3D/releases/download/v1.1.0-stable/Terrain3D_v1.1.0-stable.zip",
+  "sha256": "51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243"
+ },
+ "effekseer-godot": {
+  "for": "Godot add-on: plays Effekseer effects (MIT)",
+  "gb": 0.1,
+  "at": "addons/effekseer-godot",
+  "proof": "EffekseerForGodot4-180_7/addons/effekseer/plugin.cfg",
+  "url": "https://github.com/effekseer/EffekseerForGodot4/releases/download/1.80.7/EffekseerForGodot4-180_7.zip",
+  "sha256": "581e02b4ad773df39674c6c5d57bc6c132adf6fe38ae60a75bf230f251d56fef"
+ },
+ "effekseer": {
+  "for": "effect editor with sample explosions, magic, swords (MIT)",
+  "gb": 0.3,
+  "at": "apps/effekseer",
+  "proof": "Effekseer1.80.8Win/Tool",
+  "url": "https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer1.80.8Win.zip",
+  "sha256": "99a61cd6dae02a63a2025e615e73f0c8f63683e9c141539bc0ab25b6f0b64c45"
+ },
+ "material-maker": {
+  "for": "materials from nodes, by hand: its command line crashes on Windows (MIT)",
+  "gb": 0.3,
+  "at": "apps/material-maker",
+  "proof": "material_maker_1_8_windows",
+  "url": "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_windows.zip",
+  "sha256": "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff"
+ },
+ "pixelorama": {
+  "for": "pixel art and sprite sheets (MIT)",
+  "gb": 0.1,
+  "at": "apps/pixelorama",
+  "proof": "Pixelorama-Windows-64bit",
+  "url": "https://github.com/Orama-Interactive/Pixelorama/releases/download/v1.2.5/Pixelorama-Windows-64bit.zip",
+  "sha256": "23b7a783ebd51e3ff939ccebb6713dec2c649943493bb7650202e138d25285a6"
+ },
+ "blockbench": {
+  "for": "blocky models by hand (GPL-3.0)",
+  "gb": 0.1,
+  "at": "apps/blockbench",
+  "proof": "Blockbench_5.2.4_portable.exe",
+  "url": "https://github.com/JannisX11/blockbench/releases/download/v5.2.4/Blockbench_5.2.4_portable.exe",
+  "sha256": "9cc9d6a0a1fdf0b6489cce543f370d26c67f1f4e6ae218e07d8624bdde7db4cd"
+ },
+ "web": {
+  "for": "browser games: three.js, Babylon.js, Phaser, Rapier, Recast",
+  "gb": 0.3,
+  "at": "web",
+  "proof": "node_modules/three/package.json",
+  "npm": {
+   "three": "0.188.0",
+   "@babylonjs/core": "9.40.0",
+   "phaser": "4.3.0",
+   "@dimforge/rapier3d-compat": "0.21.0",
+   "recast-navigation": "0.44.0"
+  }
+ },
+ "comfyui": {
+  "for": "runs the three makers below (GPL-3.0)",
+  "gb": 8,
+  "at": "apps/comfyui",
+  "proof": "ComfyUI_windows_portable/ComfyUI/main.py",
+  "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_nvidia.7z",
+  "sha256": "ee186ed7678eba4ce4afde6c1d4c0ff8eff708043fa7bf926c2bdb28e7b59f1d"
+ },
+ "pictures": {
+  "for": "make.py picture: FLUX.2 klein 4B (Apache-2.0)",
+  "at": "models",
+  "needs": [
+   "comfyui"
+  ],
+  "files": [
+   {
+    "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/5b4408e59397a4a37ccb46afe426d8ed86379441/flux-2-klein-4b-fp8.safetensors",
+    "to": "models/diffusion_models/flux-2-klein-4b-fp8.safetensors",
+    "size": 4070624520,
+    "sha256": "97ed34fe0567e436200f2faee3939b88f2b5d99f8af2a4dc16532c4245c0ccb6"
+   },
+   {
+    "url": "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b_fp4_flux2.safetensors",
+    "to": "models/text_encoders/qwen_3_4b_fp4_flux2.safetensors",
+    "size": 3848213998,
+    "sha256": "3eab03a77adb0ee5304a4e677d5c10ac22f9049c1d7c894adca4f8bb39206ca8"
+   },
+   {
+    "url": "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/vae/flux2-vae.safetensors",
+    "to": "models/vae/flux2-vae.safetensors",
+    "size": 336211292,
+    "sha256": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3"
+   }
+  ],
+  "gb": 8.3
+ },
+ "models3d": {
+  "for": "make.py model: picture to 3D, TRELLIS.2 and BiRefNet (MIT)",
+  "at": "models",
+  "needs": [
+   "comfyui"
+  ],
+  "files": [
+   {
+    "url": "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/430a9d09b2416687018c8fe8edced2ad4858a439/clip_vision/dino_v3_vit_l.safetensors",
+    "to": "models/clip_vision/dino_v3_vit_l.safetensors",
+    "size": 1212559776,
+    "sha256": "5cb785e458de7c460579082418af81f5c62380c181599344bdc60898c63468ee"
+   },
+   {
+    "url": "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/430a9d09b2416687018c8fe8edced2ad4858a439/diffusion_models/trellis_2_int8_convrot.safetensors",
+    "to": "models/diffusion_models/trellis_2_int8_convrot.safetensors",
+    "size": 5253048192,
+    "sha256": "d01952ad137213f6a868f86b6b877026276f84af5eec23069217475a0bad3a31"
+   },
+   {
+    "url": "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/430a9d09b2416687018c8fe8edced2ad4858a439/vae/trellis_2_shape_vae_bf16.safetensors",
+    "to": "models/vae/trellis_2_shape_vae_bf16.safetensors",
+    "size": 1095844024,
+    "sha256": "de0cb4949a76c59ee5c091a995a69bcc8c51d5aeda939f0c641a50d2a72341f4"
+   },
+   {
+    "url": "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/430a9d09b2416687018c8fe8edced2ad4858a439/vae/trellis_2_texture_vae_bf16.safetensors",
+    "to": "models/vae/trellis_2_texture_vae_bf16.safetensors",
+    "size": 948461364,
+    "sha256": "714e5ebf094a610e12a8e3b5175c18a62f37f6ea4218acb6073644456b73ab0e"
+   },
+   {
+    "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/884af709e9b795d89dafbf97f29c8d6a2386f5c6/background_removal/birefnet.safetensors",
+    "to": "models/background_removal/birefnet.safetensors",
+    "size": 444473596,
+    "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154"
+   }
+  ],
+  "gb": 9.0
+ },
+ "music": {
+  "for": "make.py music: ACE-Step 1.5 turbo (MIT/Apache-2.0)",
+  "at": "models",
+  "needs": [
+   "comfyui"
+  ],
+  "files": [
+   {
+    "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/checkpoints/ace_step_1.5_turbo_aio.safetensors",
+    "to": "models/checkpoints/ace_step_1.5_turbo_aio.safetensors",
+    "size": 10025478736,
+    "sha256": "67b0f43aa5c51c840bd0228e6a935d8ff416ec87e5df2fc0637da17a561252bc"
+   }
+  ],
+  "gb": 10.0
+ }
+}
