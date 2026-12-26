@@ -7,6 +7,8 @@ Details: `library/look/GUIDE.md` (start with its table), `library/godot/godot-3d
 - Serious look: real proportions, fog, one sun, 4-5 colours and one signal colour, a small person against a big shape.
 - When a look is disliked, do not recolour it. Make 3 new key pictures and compare them with 20 store pictures of real games.
 
+For the picture itself (materials, wet floors, glow, beams, colour) with tested shaders: [graphics.md](graphics.md).
+
 ## Order that pays
 1. **Light.** One clear main light, a reason for each other lamp, dark places left dark. Bake where nothing changes.
 2. **Materials.** Roughness that varies, wear on edges and where hands touch, dirt at the bottom. No surface with one flat colour.
